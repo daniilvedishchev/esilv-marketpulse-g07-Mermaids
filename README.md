@@ -488,35 +488,35 @@ Interval   : Daily
 Providers  : Yahoo Finance (REMOTE) + Bloomberg stage (APPROVED_SAMPLE)
 ```
 
-Installation:
+From a clean clone, create a Python 3.12 virtual environment and install the requirements:
 
 ```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Run:
+Run the terminal, then start Dash and open `http://127.0.0.1:8050`:
 
 ```bash
 python src/main.py
 python src/dashboard.py
 ```
 
+The terminal command queries Yahoo Finance and reads the local Bloomberg teaching sample.
+Dash displays the approved sample by default. To compare the exact same data in both
+interfaces and run without a Yahoo connection after installing dependencies:
 
-
-Environment constraints:
-
-```text
-Yahoo Finance needs an internet connection.
-Bloomberg runs in APPROVED_SAMPLE mode: no LIVE Bloomberg access was used.
-
+```bash
+python src/main.py --provider bloomberg
+python src/dashboard.py
 ```
 
-Evidence location:
+The Bloomberg label shows `APPROVED_SAMPLE`. The two series use the fixed September
+2026 teaching window. Yahoo Finance needs an internet connection and a successful response.
 
-```text
-RENDU_TP/<STUDENT_NAME>/
-```
-
+Find reports under [RENDU_TP](RENDU_TP) and Checkpoint C captures under
+[evidence/checkpoint-c](evidence/checkpoint-c).
 
 ## Continuous integration
 
@@ -525,5 +525,9 @@ Every pull request runs the CI workflow (.github/workflows/ci.yml) with two jobs
 lint runs ruff check and ruff format --check.
 test runs pytest and only starts when lint is green.
 
-Every merge into main runs the Release workflow (.github/workflows/release.yml). It runs the same CI then scripts/next_version.sh computes the next version from the commit messages. A feat commit creates a MINOR tag and a fix commit creates a PATCH tag. docs, test, ci and chore commits create no tag.
+Every merge into main runs the Release workflow (.github/workflows/release.yml). It runs the
+same CI, then scripts/next_version.sh computes the next version from the commit messages
+since the previous tag. A breaking change takes precedence and creates a MAJOR tag. A feat
+commit creates a MINOR tag and a fix commit creates a PATCH tag. A docs-only change skips
+the tag job when no release-worthy commits are pending.
 
