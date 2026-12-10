@@ -2,6 +2,7 @@ import pytest
 
 from analytics import (
     align_series,
+    calculate_average_close,
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
@@ -28,3 +29,9 @@ def test_calculate_base_100_single_row():
     prices = [{"date": "2026-09-01", "ticker": "AAPL", "close": 250.0}]
     resultat = calculate_base_100(prices)
     assert resultat == [{"date": "2026-09-01", "ticker": "AAPL", "value": 100.0}]
+
+
+def test_calculate_average_close_nominal():
+    prices = [{"close": 100.0}, {"close": 110.0}]
+    resultat = calculate_average_close(prices)
+    assert resultat == pytest.approx(105.0)
