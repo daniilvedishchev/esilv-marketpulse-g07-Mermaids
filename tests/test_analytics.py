@@ -35,3 +35,8 @@ def test_calculate_average_close_nominal():
     prices = [{"close": 100.0}, {"close": 110.0}]
     resultat = calculate_average_close(prices)
     assert resultat == pytest.approx(105.0)
+
+
+def test_calculate_average_close_empty():
+    resultat = calculate_average_close([])
+    assert resultat == 0.0
