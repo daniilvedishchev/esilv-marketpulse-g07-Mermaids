@@ -1,5 +1,6 @@
 import csv
 import json
+from argparse import ArgumentParser
 from pathlib import Path
 
 from analytics import (
@@ -18,6 +19,10 @@ from providers.yahoo_provider import YAHOO_SYMBOLS, fetch_yahoo_prices
 DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "sample"
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
+PROVIDER_LABELS = {
+    "yahoo": "Yahoo Finance",
+    "bloomberg": "Bloomberg stage",
+}
 
 provider_symbols = {
     "yahoo": YAHOO_SYMBOLS,
@@ -153,8 +158,7 @@ def build_market_snapshot(provider="bloomberg"):
 
 
 def display_snapshot(snapshot):
-    provider = snapshot["provider"]
-    label = "Bloomberg stage" if provider == "bloomberg" else "Yahoo Finance"
+    label = PROVIDER_LABELS[snapshot["provider"]]
     instrument = snapshot["instrument"]
     benchmark = snapshot["benchmark"]
 
@@ -169,7 +173,7 @@ def display_snapshot(snapshot):
     print(f"Benchmark return     : {snapshot['benchmark_return']:.2f}%")
     print(f"Relative performance : {snapshot['relative_performance']:.2f} pp")
 
-    if provider == "bloomberg":
+    if snapshot["access_mode"] == "APPROVED_SAMPLE":
         print("Reference validation : OK (approved sample)")
 
     print("\nBase 100")
@@ -178,13 +182,17 @@ def display_snapshot(snapshot):
         print(f"{a['date']:<12} {a['value']:>10.2f} {b['value']:>10.2f}")
 
 
-def main():
-    snapshots = {}
-
-    for provider in provider_symbols:
-        snapshots[provider] = build_market_snapshot(provider)
-        display_snapshot(snapshots[provider])
+def main(providers=provider_symbols):
+    for provider in providers:
+        display_snapshot(build_market_snapshot(provider))
 
 
 if __name__ == "__main__":
-    main()
+    parser = ArgumentParser(description="Compare AAPL with the S&P 500.")
+    parser.add_argument(
+        "--provider",
+        choices=provider_symbols,
+        help="Run one provider. Bloomberg uses the local approved sample.",
+    )
+    args = parser.parse_args()
+    main((args.provider,) if args.provider else provider_symbols)
