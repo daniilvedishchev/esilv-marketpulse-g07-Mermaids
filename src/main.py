@@ -187,7 +187,7 @@ def main():
         snapshots[provider] = build_market_snapshot(provider)
         display_snapshot(snapshots[provider])
 
-    print(snapshots)
+   
 
 
 if __name__ == "__main__":
