@@ -22,15 +22,17 @@ def normalize_bloomberg_history(raw_data, canonical_ticker):
     for series in raw_data["series"]:
         if series["canonical_ticker"] == canonical_ticker:
             for obs in series["observations"]:
-                rows.append({
-                    "date": obs["observation_date"],
-                    "ticker": canonical_ticker,
-                    "open": float(obs["open_value"]),
-                    "high": float(obs["high_value"]),
-                    "low": float(obs["low_value"]),
-                    "close": float(obs["close_value"]),
-                    "volume": int(obs["volume_value"]),
-                })
+                rows.append(
+                    {
+                        "date": obs["observation_date"],
+                        "ticker": canonical_ticker,
+                        "open": float(obs["open_value"]),
+                        "high": float(obs["high_value"]),
+                        "low": float(obs["low_value"]),
+                        "close": float(obs["close_value"]),
+                        "volume": int(obs["volume_value"]),
+                    }
+                )
 
     return rows
 
@@ -40,9 +42,7 @@ def validate():
     aapl = normalize_bloomberg_history(raw_data, "AAPL")
     sp500 = normalize_bloomberg_history(raw_data, "SP500")
 
-    required_fields = {
-        "date", "ticker", "open", "high", "low", "close", "volume"
-    }
+    required_fields = {"date", "ticker", "open", "high", "low", "close", "volume"}
 
     assert aapl, "AAPL is empty"
     assert sp500, "SP500 is empty"

@@ -1,19 +1,19 @@
-from pathlib import Path
 import csv
 import json
+from pathlib import Path
 
 from analytics import (
     align_series,
-    calculate_period_return,
     calculate_base_100,
+    calculate_period_return,
     calculate_relative_performance,
 )
-from providers.yahoo_provider import YAHOO_SYMBOLS, fetch_yahoo_prices
 from providers.bloomberg_provider import (
     BLOOMBERG_SYMBOLS,
     fetch_raw_bloomberg_history,
     normalize_bloomberg_history,
 )
+from providers.yahoo_provider import YAHOO_SYMBOLS, fetch_yahoo_prices
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "sample"
 LOOKBACK_LABEL = "1 month"
@@ -132,7 +132,7 @@ def build_market_snapshot(provider="bloomberg"):
     assert instrument, "Instrument is empty after alignment"
     assert benchmark, "Benchmark is empty after alignment"
     assert len(instrument) == len(benchmark)
-    assert all(a["date"] == b["date"] for a, b in zip(instrument, benchmark))
+    assert all(a["date"] == b["date"] for a, b in zip(instrument, benchmark, strict=True))
 
     instrument_return = calculate_period_return(instrument)
     benchmark_return = calculate_period_return(benchmark)
@@ -146,9 +146,7 @@ def build_market_snapshot(provider="bloomberg"):
         "benchmark": instruments["benchmark"],
         "instrument_return": instrument_return,
         "benchmark_return": benchmark_return,
-        "relative_performance": calculate_relative_performance(
-            instrument_return, benchmark_return
-        ),
+        "relative_performance": calculate_relative_performance(instrument_return, benchmark_return),
         "instrument_base_100": calculate_base_100(instrument),
         "benchmark_base_100": calculate_base_100(benchmark),
     }
@@ -176,7 +174,7 @@ def display_snapshot(snapshot):
 
     print("\nBase 100")
     print(f"{'Date':<12} {'AAPL':>10} {'SP500':>10}")
-    for a, b in zip(snapshot["instrument_base_100"], snapshot["benchmark_base_100"]):
+    for a, b in zip(snapshot["instrument_base_100"], snapshot["benchmark_base_100"], strict=True):
         print(f"{a['date']:<12} {a['value']:>10.2f} {b['value']:>10.2f}")
 
 
@@ -186,8 +184,6 @@ def main():
     for provider in provider_symbols:
         snapshots[provider] = build_market_snapshot(provider)
         display_snapshot(snapshots[provider])
-
-   
 
 
 if __name__ == "__main__":
