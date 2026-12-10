@@ -516,3 +516,14 @@ Evidence location:
 ```text
 RENDU_TP/<STUDENT_NAME>/
 ```
+
+
+## Continuous integration
+
+Every pull request runs the CI workflow (.github/workflows/ci.yml) with two jobs.
+
+lint runs ruff check and ruff format --check.
+test runs pytest and only starts when lint is green.
+
+Every merge into main runs the Release workflow (.github/workflows/release.yml). It runs the same CI then scripts/next_version.sh computes the next version from the commit messages. A feat commit creates a MINOR tag and a fix commit creates a PATCH tag. docs, test, ci and chore commits create no tag.
+
