@@ -475,3 +475,44 @@ This README intentionally does not display CI, security, release or license badg
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+## Team release - g07 Mermaids
+
+Final configuration:
+
+```text
+Instrument : AAPL - Apple Inc.
+Benchmark  : S&P 500
+Lookback   : 1 month
+Interval   : Daily
+Providers  : Yahoo Finance (REMOTE) + Bloomberg stage (APPROVED_SAMPLE)
+```
+
+Installation:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Run:
+
+```bash
+python src/main.py
+python src/dashboard.py
+```
+
+
+
+Environment constraints:
+
+```text
+Yahoo Finance needs an internet connection.
+Bloomberg runs in APPROVED_SAMPLE mode: no LIVE Bloomberg access was used.
+
+```
+
+Evidence location:
+
+```text
+RENDU_TP/<STUDENT_NAME>/
+```
